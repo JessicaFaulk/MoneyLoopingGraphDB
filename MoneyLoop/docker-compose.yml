@@ -1,0 +1,23 @@
+services:
+  neo4j:
+    image: neo4j:latest
+    container_name: moneyloop_db
+    ports:
+      - "7474:7474" # HTTP for the Browser UI
+      - "7687:7687" # Bolt protocol for Python code connection
+    volumes:
+      - ./data:/data
+      - ./logs:/logs
+      - ./import:/import
+      - ./plugins:/plugins
+    environment:
+      # Set the password to something easy for the recruiter
+      - NEO4J_AUTH=neo4j/password123
+      # Enable the APOC plugin for advanced fraud detection functions
+      - NEO4J_PLUGINS=["apoc"]
+      - NEO4J_dbms_security_procedures_unrestricted=apoc.*
+    healthcheck:
+      test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "password123", "RETURN 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

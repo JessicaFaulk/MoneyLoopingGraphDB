@@ -1,0 +1,6 @@
+# Ignore Neo4j database files
+data/
+logs/
+import/
+plugins/
+bin/
